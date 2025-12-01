@@ -1,0 +1,7 @@
+__pycache__/
+.gitignore
+customer_ranking.csv
+order_prices.csv
+product_customers.csv
+Makefile
+Dockerfile

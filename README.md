@@ -21,6 +21,32 @@ La companyia proveïdora d'eines ACME Inc. realitza les seves operacions a trav�
 
 Gestionar manualment aquests fitxers és difícil i pot induir a errors humans. Ens han demanat si els podries ajudar a aportar una solució per facilitar-los la feina.
 
+### Detalls de la solució de les tasques
+1. ### Eines
+    * Python 3.10.12 - Llenguatge de scripting molt versatil de base amb l'afegit de poder utilitzar moduls adicionals per optimitzar codi/ús. 
+    * Docker 29.1.1 - Entorn de context per executar les solucions de les tasques (Imatge base utilitzada Ubuntu 22.04)
+    * Make - Simplificació de les comandes utilitzades per a fer el build / run de la imatge i el contenidor de Docker
+
+2. ### Arquitectura de fitxers / aplicatiu
+    * Scripts de python per les solucions: `tasca1.py`, `tasca2.py`, `tasca3.py` - separat en 3 fitxers diferents per a que cada tasca sigui independent, cada script es una funció en cas de utilizar-se en altres situacions fent un simple import.
+
+    * Utilitats
+        * `functions.py` contè dos funcions: Aquestes funcions s'han creat en un fitxer a part ja que son utilitzades en cada una de les tasques, aixì queden separades en una biblioteca on només hi han utilitats, també al ser funcions evita la repetició de codi innecessaria.
+            * getDataFromCSV - Converteix les dades d'un fitxer CSV al format de llista de python eliminant la capçalera.
+            * writeDataToCSV - Converteix una llista de python en un fitxer CSV.
+        * `tests.py` Executa 3 tests unitaris per a cada una de les tasques i valida que el resultat i els fitxers generats per aquests son correctes.
+
+3. ### Execució de la solució
+    * Requisits: Un OS que tingui instalat docker i make
+    * Des de el mateix directory importat del respositori de git executar les següesnts comandes:
+        1. make build
+        2. make run
+        3. Al fer run, automaticament apareix la consola de comandes del context del contenidor
+            * python3 tests.py
+            * python3 tasca1.py
+            * python3 tasca2.py
+            * python3 tasca3.py
+
 ### Tasca 1
 
 Actualment `orders.csv` no conté el total del cost de la comanda.
