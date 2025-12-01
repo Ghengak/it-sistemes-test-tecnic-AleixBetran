@@ -24,7 +24,7 @@ Gestionar manualment aquests fitxers és difícil i pot induir a errors humans. 
 ### Detalls de la solució de les tasques
 1. ### Eines
     * Python 3.10.12 - Llenguatge de scripting molt versatil de base amb l'afegit de poder utilitzar moduls adicionals per optimitzar codi/ús. 
-    * Docker 29.1.1 - Entorn de context per executar les solucions de les tasques (Imatge base utilitzada Ubuntu 22.04)
+    * Docker 29.1.1 - Entorn de context per executar les solucions de les tasques (Imatge base utilitzada Ubuntu 24.04)
     * Make - Simplificació de les comandes utilitzades per a fer el build / run de la imatge i el contenidor de Docker
 
 2. ### Arquitectura de fitxers / aplicatiu
